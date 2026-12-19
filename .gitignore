@@ -1,0 +1,11 @@
+*.exe
+*.o
+*.obj
+*.out
+build/
+cmake-build-*/
+.vs/
+.vscode/ipch/
+*.pdb
+*.ilk
+*.log
