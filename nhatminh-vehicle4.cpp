@@ -1,5 +1,13 @@
+#include <iostream>    // Nhap, xuat du lieu
+#include <string>      // Su dung kieu string
+#include <memory>      // Su dung unique_ptr
+#include <stdexcept>   // Xu ly ngoai le invalid_argument
+#include <cctype>      // Su dung toupper(), isalnum()
+#include <utility>     // Su dung move()
+using namespace std;
+
 // =====================================================
-// THANH VIEN 1: QUAN LY PHUONG TIEN, FACTORY VA CHO DO
+// PHAM LE NHAT MINH: QUAN LY PHUONG TIEN, FACTORY, CHO DO
 // =====================================================
 
 // Lop cha truu tuong PhuongTien
@@ -12,7 +20,8 @@ public:
         this->bienSo = bienSo;
     }
 
-    virtual ~PhuongTien() {}
+    virtual ~PhuongTien() {
+    }
 
     string getBienSo() const {
         return bienSo;
@@ -21,13 +30,14 @@ public:
     // So o do ma phuong tien chiem
     virtual int kichThuocChiem() const = 0;
 
-    // Ten loai phuong tien
+    // Lay ten loai phuong tien
     virtual string layTenLoai() const = 0;
 
+    // Hien thi thong tin phuong tien
     virtual void hienThiThongTin() const {
         cout << "Loai xe: " << layTenLoai() << endl;
         cout << "Bien so: " << bienSo << endl;
-        cout << "So o chiem: " << kichThuocChiem() << endl;
+        cout << "So cho chiem: " << kichThuocChiem() << endl;
     }
 };
 
@@ -35,21 +45,25 @@ public:
 // Lop trung gian XeHaiBanh
 class XeHaiBanh : public PhuongTien {
 public:
-    XeHaiBanh(string bienSo) : PhuongTien(bienSo) {}
+    XeHaiBanh(string bienSo) : PhuongTien(bienSo) {
+    }
 
+    // Xe hai banh chiem 1 o do
     int kichThuocChiem() const override {
         return 1;
     }
 
-    // Lop XeHaiBanh la lop truu tuong
-    virtual string layTenLoai() const override = 0;
+    string layTenLoai() const override {
+        return "Xe hai banh";
+    }
 };
 
 
 // Lop XeMay
 class XeMay : public XeHaiBanh {
 public:
-    XeMay(string bienSo) : XeHaiBanh(bienSo) {}
+    XeMay(string bienSo) : XeHaiBanh(bienSo) {
+    }
 
     string layTenLoai() const override {
         return "Xe may";
@@ -60,7 +74,8 @@ public:
 // Lop XeDien
 class XeDien : public XeMay {
 public:
-    XeDien(string bienSo) : XeMay(bienSo) {}
+    XeDien(string bienSo) : XeMay(bienSo) {
+    }
 
     string layTenLoai() const override {
         return "Xe dien";
@@ -71,8 +86,10 @@ public:
 // Lop XeOTo
 class XeOTo : public PhuongTien {
 public:
-    XeOTo(string bienSo) : PhuongTien(bienSo) {}
+    XeOTo(string bienSo) : PhuongTien(bienSo) {
+    }
 
+    // O to chiem 4 o do
     int kichThuocChiem() const override {
         return 4;
     }
@@ -88,7 +105,7 @@ class PhuongTienFactory {
 public:
     // Chuan hoa bien so thanh chu in hoa
     static string chuanHoa(string bienSo) {
-        for (int i = 0; i < (int)bienSo.length(); i++) {
+        for (size_t i = 0; i < bienSo.size(); i++) {
             bienSo[i] = (char)toupper((unsigned char)bienSo[i]);
         }
 
@@ -96,12 +113,14 @@ public:
     }
 
     // Kiem tra bien so hop le
+    // Bien so co tu 3 den 12 ky tu
+    // Chi gom chu cai, chu so va dau gach ngang
     static bool bienSoHopLe(const string& bienSo) {
-        if (bienSo.length() < 3 || bienSo.length() > 12) {
+        if (bienSo.size() < 3 || bienSo.size() > 12) {
             return false;
         }
 
-        for (int i = 0; i < (int)bienSo.length(); i++) {
+        for (size_t i = 0; i < bienSo.size(); i++) {
             char c = bienSo[i];
 
             if (!isalnum((unsigned char)c) && c != '-') {
@@ -112,7 +131,7 @@ public:
         return true;
     }
 
-    // Tao phuong tien theo ma loai
+    // Tao phuong tien theo loai
     // 1: Xe may
     // 2: Xe dien
     // 3: O to
@@ -120,25 +139,27 @@ public:
         bienSo = chuanHoa(bienSo);
 
         if (!bienSoHopLe(bienSo)) {
-            throw invalid_argument("Bien so xe khong hop le!");
+            throw invalid_argument("Bien so khong hop le");
         }
 
         if (loai == 1) {
             return unique_ptr<PhuongTien>(new XeMay(bienSo));
         }
-        else if (loai == 2) {
+
+        if (loai == 2) {
             return unique_ptr<PhuongTien>(new XeDien(bienSo));
         }
-        else if (loai == 3) {
+
+        if (loai == 3) {
             return unique_ptr<PhuongTien>(new XeOTo(bienSo));
         }
 
-        throw invalid_argument("Loai phuong tien khong hop le!");
+        throw invalid_argument("Loai xe khong hop le");
     }
 };
 
 
-// Lop ChoDo quan ly tung o do trong bai xe
+// Lop ChoDo quan ly tung o do
 class ChoDo {
 private:
     int maCho;
@@ -147,7 +168,7 @@ private:
 public:
     ChoDo(int maCho) {
         this->maCho = maCho;
-        this->maVe = "";
+        maVe = "";
     }
 
     int getMaCho() const {
@@ -158,17 +179,17 @@ public:
         return maVe;
     }
 
-    // Kiem tra cho do co trong hay khong
+    // Kiem tra cho do con trong hay khong
     bool conTrong() const {
         return maVe.empty();
     }
 
-    // Gan ma ve cho cho do
-    void datVe(const string& maVe) {
-        this->maVe = maVe;
+    // Gan ma ve khi co xe vao
+    void datVe(const string& ma) {
+        maVe = ma;
     }
 
-    // Giai phong cho do
+    // Giai phong cho do khi xe roi bai
     void giaiPhong() {
         maVe = "";
     }
