@@ -1,4 +1,3 @@
-
 #include <iostream>
 #include <string>
 #include <ctime>
@@ -16,7 +15,6 @@ protected:
     time_t thoiGianVao;
     time_t thoiGianRa;
     bool daRa;
-
 public:
     Ve(string maVe, string bienSo) {
         this->maVe = maVe;
