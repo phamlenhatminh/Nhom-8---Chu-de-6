@@ -867,7 +867,7 @@ void menuVao(BaiXe& bai) {
 
         string ma = bai.xeVao(loaiXe, bien, t);
         cout << "Xe vao thanh cong. Ma ve: " << ma << endl;
-    }-
+    }
     else {
         string ma = docDong("Ma ve thang: ");
         string bien = docDong("Bien so: ");
