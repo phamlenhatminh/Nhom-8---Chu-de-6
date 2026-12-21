@@ -1,4 +1,4 @@
-    // Thuoc tinh lien quan trong BaiXe:
+    // Thuoc tinh lien quan trong BaiXenay: 
     // vector<LuotDo> lichSu;
     // vector<GiaoDich> giaoDich;
     // unique_ptr<BangGia> gia;
