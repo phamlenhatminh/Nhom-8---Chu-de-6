@@ -1,6 +1,6 @@
 
 // NHOM 8 - CHU DE 6: QUAN LY BAI DO XE
-// THANH VIEN 4: DAM THI LAN ANH - BAI XE (XE VAO, XE RA)
+// THANH VIEN 4: DAM THI LAN ANH - BAI XE (XE VAO, XE RA).
 
 struct KetQuaRa {
     long long soPhut;
