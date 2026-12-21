@@ -43,7 +43,6 @@ private:
         }
         return "V" + so;
     }
-
     void chiemCho(Ve& ve, const ThoiGian& t) {
         int can = ve.getXe().kichThuocChiem();
         for (int i = 0; i < (int)cho.size() && can > 0; i++) {
