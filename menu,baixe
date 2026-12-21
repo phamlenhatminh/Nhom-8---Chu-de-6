@@ -121,7 +121,6 @@ public:
         chiemCho(ve, t);
         return ve.getMa();
     }
-
     // Xe co ve thang vao bai
     void xeVaoThang(const string& ma, const string& bien, const ThoiGian& t) {
         int i = timVe(ma);
