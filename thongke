@@ -1,0 +1,73 @@
+    // Thuoc tinh lien quan trong BaiXe:
+    // vector<LuotDo> lichSu;
+    // vector<GiaoDich> giaoDich;
+    // unique_ptr<BangGia> gia;
+
+    // So phut xe do trong khoang [dau, cuoi)
+    static long long phutTrung(const ThoiGian& vao, const ThoiGian& ra,
+                               const ThoiGian& dau, const ThoiGian& cuoi) {
+        ThoiGian a = vao < dau ? dau : vao;
+        ThoiGian b = cuoi < ra ? cuoi : ra;
+        if (!(a < b)) {
+            return 0;
+        }
+        return b - a;
+    }
+
+    string bangGia() const {
+        return gia->layTen();
+    }
+
+    // Doi bang gia, cac giao dich da ghi khong bi tinh lai
+    void doiBangGia(int n) {
+        if (n == 1) {
+            gia.reset(new TheoGio());
+        }
+        else if (n == 2) {
+            gia.reset(new TheoLuot());
+        }
+        else if (n == 3) {
+            gia.reset(new BacThang());
+        }
+        else {
+            throw invalid_argument("Bang gia khong hop le");
+        }
+    }
+
+    long long doanhThu(long long ngay) const {
+        long long tong = 0;
+        for (int i = 0; i < (int)giaoDich.size(); i++) {
+            if (giaoDich[i].luc.ngay() == ngay) {
+                tong += giaoDich[i].tien;
+            }
+        }
+        return tong;
+    }
+
+    // Muc su dung (%) cua gio `gio` trong ngay `ngay`, chi tinh den thoi diem hien tai.
+    // Tra ve false neu gio do chua toi.
+    bool mucSuDung(long long ngay, int gio, double& tyLe) const {
+        ThoiGian dau(ngay * MOT_NGAY + gio * 60);
+        ThoiGian cuoi = dau.congPhut(60);
+        if (moc < cuoi) {
+            cuoi = moc;
+        }
+        if (!(dau < cuoi)) {
+            return false;
+        }
+
+        // O-phut da dung = so phut do * so o xe chiem
+        long long tong = 0;
+        for (int i = 0; i < (int)lichSu.size(); i++) {
+            tong += phutTrung(lichSu[i].vao, lichSu[i].ra, dau, cuoi) * lichSu[i].soO;
+        }
+        for (int i = 0; i < (int)dsVe.size(); i++) {
+            if (dsVe[i]->trongBai()) {
+                tong += phutTrung(dsVe[i]->getVao(), moc, dau, cuoi)
+                        * dsVe[i]->getXe().kichThuocChiem();
+            }
+        }
+
+        tyLe = 100.0 * tong / ((double)sucChua() * (cuoi - dau));
+        return true;
+    }
