@@ -264,7 +264,6 @@ public:
         if (!(dau < cuoi)) {
             return false;
         }
-
         // O-phut da dung = so phut do * so o xe chiem
         long long tong = 0;
         for (int i = 0; i < (int)lichSu.size(); i++) {
