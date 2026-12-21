@@ -12,7 +12,7 @@ private:
     vector<GiaoDich> giaoDich;
     unique_ptr<BangGia> gia;
     int maTiep;
-    ThoiGian moc;   // thoi diem giao dich gan nhat
+    ThoiGian moc;   
 
     // Vi tri ve trong danh sach, -1 neu khong co
     int timVe(const string& ma) const {
