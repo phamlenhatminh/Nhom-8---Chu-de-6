@@ -69,7 +69,7 @@ int docSo(const string& loiNhac, int tu, int den) {
     }
 }
 
-// Doc ngay gio; sai dinh dang/gia tri thi hoi lai
+// Doc ngay gio; sai dinh dang/gia tri thi hoi lai ///
 ThoiGian docThoiGian(const string& loiNhac) {
     while (true) {
         string s = docDong(loiNhac + "(" + DINH_DANG_GIO + "): ");
