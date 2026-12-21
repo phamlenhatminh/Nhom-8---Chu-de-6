@@ -1,22 +1,6 @@
-// =====================================================
+
 // NHOM 8 - CHU DE 6: QUAN LY BAI DO XE
-// THANH VIEN 4: DAM THI LAN ANH
-// Phan code: BaiXe, menuVao(), menuRa()
-// BangGia, Ve, DangKy, GiaoDich, LuotDo va cac hang so lien quan.
-// menuVao()/menuRa() can cac ham docSo(), docDong(), docThoiGian().
-// =====================================================
-
-#include <iostream>
-#include <string>
-#include <vector>
-#include <memory>
-#include <stdexcept>
-#include <utility>
-using namespace std;
-
-// =====================================================
 // THANH VIEN 4: DAM THI LAN ANH - BAI XE (XE VAO, XE RA)
-// =====================================================
 
 struct KetQuaRa {
     long long soPhut;
@@ -302,8 +286,6 @@ public:
 // =====================================================
 // CAC HAM MENU DO THANH VIEN 4 PHU TRACH
 // =====================================================
-
-// TV4 - DAM THI LAN ANH: xe vao
 void menuVao(BaiXe& bai) {
     int loai = docSo("1. Ve luot   2. Ve thang da dang ky: ", 1, 2);
 
@@ -324,8 +306,6 @@ void menuVao(BaiXe& bai) {
         cout << "Xe vao thanh cong (ve thang)." << endl;
     }
 }
-
-// TV4 - DAM THI LAN ANH: xe ra
 void menuRa(BaiXe& bai) {
     string ma = docDong("Ma ve: ");
     string bien = docDong("Bien so: ");
