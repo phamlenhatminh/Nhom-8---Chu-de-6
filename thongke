@@ -44,7 +44,7 @@
         return tong;
     }
 
-    // Muc su dung (%) cua gio `gio` trong ngay `ngay`, chi tinh den thoi diem hien tai.
+    // Muc su dung (%) cua gio `gio` trong ngay `ngay`, chi tinh den thoi diem nay. 
     // Tra ve false neu gio do chua toi.
     bool mucSuDung(long long ngay, int gio, double& tyLe) const {
         ThoiGian dau(ngay * MOT_NGAY + gio * 60);
