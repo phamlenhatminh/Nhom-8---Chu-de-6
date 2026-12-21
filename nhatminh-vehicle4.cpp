@@ -1,23 +1,26 @@
-#include <iostream>    // Nhap, xuat du lieu
-#include <string>      // Su dung kieu string
-#include <memory>      // Su dung unique_ptr
-#include <stdexcept>   // Xu ly ngoai le invalid_argument
-#include <cctype>      // Su dung toupper(), isalnum()
-#include <utility>     // Su dung move()
+// =====================================================
+// PHAM LE NHAT MINH - QUAN LY BAI DO XE
+// C++17
+// =====================================================
+
+#include <iostream>
+#include <string>
+#include <memory>
+#include <stdexcept>
+#include <cctype>
 using namespace std;
 
+
 // =====================================================
-// PHAM LE NHAT MINH: QUAN LY PHUONG TIEN, FACTORY, CHO DO
+// PHAN 1: PHUONG TIEN, FACTORY, CHO DO
 // =====================================================
 
-// Lop cha truu tuong PhuongTien
 class PhuongTien {
 protected:
     string bienSo;
 
 public:
-    PhuongTien(string bienSo) {
-        this->bienSo = bienSo;
+    PhuongTien(const string& bienSo) : bienSo(bienSo) {
     }
 
     virtual ~PhuongTien() {
@@ -27,13 +30,10 @@ public:
         return bienSo;
     }
 
-    // So o do ma phuong tien chiem
     virtual int kichThuocChiem() const = 0;
 
-    // Lay ten loai phuong tien
     virtual string layTenLoai() const = 0;
 
-    // Hien thi thong tin phuong tien
     virtual void hienThiThongTin() const {
         cout << "Loai xe: " << layTenLoai() << endl;
         cout << "Bien so: " << bienSo << endl;
@@ -42,13 +42,11 @@ public:
 };
 
 
-// Lop trung gian XeHaiBanh
 class XeHaiBanh : public PhuongTien {
 public:
-    XeHaiBanh(string bienSo) : PhuongTien(bienSo) {
+    XeHaiBanh(const string& bienSo) : PhuongTien(bienSo) {
     }
 
-    // Xe hai banh chiem 1 o do
     int kichThuocChiem() const override {
         return 1;
     }
@@ -59,10 +57,9 @@ public:
 };
 
 
-// Lop XeMay
 class XeMay : public XeHaiBanh {
 public:
-    XeMay(string bienSo) : XeHaiBanh(bienSo) {
+    XeMay(const string& bienSo) : XeHaiBanh(bienSo) {
     }
 
     string layTenLoai() const override {
@@ -71,10 +68,9 @@ public:
 };
 
 
-// Lop XeDien
 class XeDien : public XeMay {
 public:
-    XeDien(string bienSo) : XeMay(bienSo) {
+    XeDien(const string& bienSo) : XeMay(bienSo) {
     }
 
     string layTenLoai() const override {
@@ -83,13 +79,11 @@ public:
 };
 
 
-// Lop XeOTo
 class XeOTo : public PhuongTien {
 public:
-    XeOTo(string bienSo) : PhuongTien(bienSo) {
+    XeOTo(const string& bienSo) : PhuongTien(bienSo) {
     }
 
-    // O to chiem 4 o do
     int kichThuocChiem() const override {
         return 4;
     }
@@ -100,21 +94,18 @@ public:
 };
 
 
-// Factory tao doi tuong phuong tien
+// Factory tao xe tu loai (1 xe may, 2 xe dien, 3 o to) va bien so
 class PhuongTienFactory {
 public:
-    // Chuan hoa bien so thanh chu in hoa
-    static string chuanHoa(string bienSo) {
-        for (size_t i = 0; i < bienSo.size(); i++) {
-            bienSo[i] = (char)toupper((unsigned char)bienSo[i]);
+    // Viet hoa bien so
+    static string chuanHoa(string s) {
+        for (size_t i = 0; i < s.size(); i++) {
+            s[i] = (char)toupper((unsigned char)s[i]);
         }
-
-        return bienSo;
+        return s;
     }
 
     // Kiem tra bien so hop le
-    // Bien so co tu 3 den 12 ky tu
-    // Chi gom chu cai, chu so va dau gach ngang
     static bool bienSoHopLe(const string& bienSo) {
         if (bienSo.size() < 3 || bienSo.size() > 12) {
             return false;
@@ -131,15 +122,14 @@ public:
         return true;
     }
 
-    // Tao phuong tien theo loai
-    // 1: Xe may
-    // 2: Xe dien
-    // 3: O to
+    // Tao doi tuong phuong tien
     static unique_ptr<PhuongTien> tao(int loai, string bienSo) {
         bienSo = chuanHoa(bienSo);
 
         if (!bienSoHopLe(bienSo)) {
-            throw invalid_argument("Bien so khong hop le");
+            throw invalid_argument(
+                "Bien so khong hop le (3-12 ky tu, chi gom chu, so, dau gach)"
+            );
         }
 
         if (loai == 1) {
@@ -159,16 +149,14 @@ public:
 };
 
 
-// Lop ChoDo quan ly tung o do
+// Mot o do
 class ChoDo {
 private:
     int maCho;
     string maVe;
 
 public:
-    ChoDo(int maCho) {
-        this->maCho = maCho;
-        maVe = "";
+    ChoDo(int maCho) : maCho(maCho) {
     }
 
     int getMaCho() const {
@@ -179,18 +167,96 @@ public:
         return maVe;
     }
 
-    // Kiem tra cho do con trong hay khong
     bool conTrong() const {
         return maVe.empty();
     }
 
-    // Gan ma ve khi co xe vao
     void datVe(const string& ma) {
         maVe = ma;
     }
 
-    // Giai phong cho do khi xe roi bai
     void giaiPhong() {
         maVe = "";
     }
 };
+
+
+// =====================================================
+// PHAN 2: MENU SO DO O DO - TV1
+// Luu y: BaiXe phai duoc khai bao truoc do.
+// =====================================================
+
+void menuSoDo(BaiXe& bai) {
+    bai.soDo();
+}
+
+
+// =====================================================
+// PHAN 3: MENU CHINH VA HAM MAIN - TV1
+// Luu y: Cac ham menu va kieu du lieu cua thanh vien
+// khac phai duoc khai bao truoc khi bien dich.
+// =====================================================
+
+void hienMenu() {
+    cout << endl;
+    cout << "===== QUAN LY BAI DO XE =====" << endl;
+    cout << "1. Xe vao" << endl;
+    cout << "2. Xe ra" << endl;
+    cout << "3. So do o do" << endl;
+    cout << "4. Ve thang" << endl;
+    cout << "5. Bang gia" << endl;
+    cout << "6. Thong ke" << endl;
+    cout << "0. Thoat" << endl;
+}
+
+
+int main() {
+    BaiXe bai;
+
+    while (true) {
+        try {
+            hienMenu();
+            int chon = docSo("Chon: ", 0, 6);
+
+            if (chon == 0) {
+                cout << "Tam biet." << endl;
+                break;
+            }
+
+            switch (chon) {
+            case 1:
+                menuVao(bai);
+                break;
+
+            case 2:
+                menuRa(bai);
+                break;
+
+            case 3:
+                menuSoDo(bai);
+                break;
+
+            case 4:
+                menuThang(bai);
+                break;
+
+            case 5:
+                menuGia(bai);
+                break;
+
+            case 6:
+                menuThongKe(bai);
+                break;
+            }
+        }
+        catch (const HetNhap&) {
+            cout << endl << "Het dau vao, ket thuc chuong trinh." << endl;
+            break;
+        }
+        catch (const exception& e) {
+            cout << "Loi: " << e.what() << endl;
+        }
+    }
+
+    return 0;
+}
