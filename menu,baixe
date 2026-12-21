@@ -62,7 +62,6 @@ private:
         }
         return b - a;
     }
-
 public:
     BaiXe(int soO = SO_O) : gia(new TheoGio()), maTiep(1) {
         for (int i = 1; i <= soO; i++) {
