@@ -142,10 +142,8 @@ public:
         if (soOTrong() < ve.getXe().kichThuocChiem()) {
             throw invalid_argument("Khong du cho do");
         }
-
         chiemCho(ve, t);
     }
-
     // Xe ra: tra ma ve truoc, sau do moi doi chieu bien so
     KetQuaRa xeRa(const string& ma, const string& bien, const ThoiGian& t) {
         int i = timVe(ma);
