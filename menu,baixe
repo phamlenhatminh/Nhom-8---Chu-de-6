@@ -87,7 +87,6 @@ public:
     string bangGia() const {
         return gia->layTen();
     }
-
     // Giao dich phai theo thu tu thoi gian
     void kiemTraMoc(const ThoiGian& t) const {
         if (t < moc) {
