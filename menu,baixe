@@ -52,7 +52,6 @@ private:
         ve.vaoBai(t);
         moc = t;
     }
-
     // So phut xe do trong khoang [dau, cuoi)
     static long long phutTrung(const ThoiGian& vao, const ThoiGian& ra,
                                const ThoiGian& dau, const ThoiGian& cuoi) {
