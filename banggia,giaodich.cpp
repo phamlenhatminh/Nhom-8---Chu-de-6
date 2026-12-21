@@ -1,3 +1,19 @@
+// =====================================================
+// Nguyen Ngoc Bao Trang - QUAN LY BAI DO XE
+// C++17
+// =====================================================
+
+#include <iostream>
+#include <string>
+#include <memory>
+#include <stdexcept>
+#include <cctype>
+using namespace std;
+
+
+// =====================================================
+// PHAN 3: LOP GIA, DOANH THU, MUC SU DUNG
+// =====================================================
 class TheoGio : public BangGia {
 public:
     long long tinhPhi(int soGio) const override {
