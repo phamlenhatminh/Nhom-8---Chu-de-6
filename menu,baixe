@@ -1,3 +1,9 @@
+// NHOM 8 - CHU DE 6: QUAN LY BAI DO XE
+// THANH VIEN 4: DAM THI LAN ANH
+struct KetQuaRa {
+    long long soPhut;
+    long long phi;
+};
 
 class BaiXe {
 private:
