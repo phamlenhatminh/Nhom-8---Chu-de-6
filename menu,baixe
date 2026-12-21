@@ -33,7 +33,6 @@ private:
         }
         return false;
     }
-
     // Ma ve duy nhat: V00001, V00002, ...
     string taoMa() {
         string so = to_string(maTiep++);
