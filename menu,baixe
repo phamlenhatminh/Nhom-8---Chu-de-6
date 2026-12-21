@@ -24,7 +24,6 @@ private:
         }
         return -1;
     }
-
     // Trung neu xe dang trong bai hoac con ve thang hieu luc
     bool trungBien(const string& bien, const ThoiGian& t) const {
         for (int i = 0; i < (int)dsVe.size(); i++) {
