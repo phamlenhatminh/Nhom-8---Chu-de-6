@@ -3,11 +3,9 @@
 class ThoiGian {
 private:
     long long phut;
-
     static bool namNhuan(int nam) {
         return (nam % 4 == 0 && nam % 100 != 0) || nam % 400 == 0;
     }
-
     static int soNgayThang(int nam, int thang) {
         static const int ngay[12] = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
         if (thang == 2 && namNhuan(nam)) {
