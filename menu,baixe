@@ -89,7 +89,6 @@ public:
         }
         return dem;
     }
-
     string bangGia() const {
         return gia->layTen();
     }
