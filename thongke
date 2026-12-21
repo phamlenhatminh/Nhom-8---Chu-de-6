@@ -18,7 +18,7 @@
         return gia->layTen();
     }
 
-    // Doi bang gia, cac giao dich da ghi khog bi tinh them 
+    // Doi bang gia, cac giao dich da ghi khog bia tinh them 
     void doiBangGia(int n) {
         if (n == 1) {
             gia.reset(new TheoGio());
