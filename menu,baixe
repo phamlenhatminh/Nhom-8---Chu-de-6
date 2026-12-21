@@ -68,7 +68,6 @@ public:
             cho.push_back(ChoDo(i));
         }
     }
-
     BaiXe(const BaiXe&) = delete;
     BaiXe& operator=(const BaiXe&) = delete;
 
