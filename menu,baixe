@@ -4,7 +4,6 @@ struct KetQuaRa {
     long long soPhut;
     long long phi;
 };
-
 class BaiXe {
 private:
     vector<ChoDo> cho;
