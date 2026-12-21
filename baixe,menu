@@ -1,13 +1,4 @@
-// =====================================================
-// NHOM 8 - CHU DE 6: QUAN LY BAI DO XE
-// THANH VIEN 4: DAM THI LAN ANH
-// Phan code: BaiXe, menuVao(), menuRa()
-//
-// LUU Y: Day la phan code trich tu chuong trinh tong, khong phai
-// tep doc lap. Can ghep sau cac khai bao PhuongTien, ChoDo, ThoiGian,
-// BangGia, Ve, DangKy, GiaoDich, LuotDo va cac hang so lien quan.
-// menuVao()/menuRa() can cac ham docSo(), docDong(), docThoiGian().
-==============================================
+
 
 struct KetQuaRa {
     long long soPhut;
