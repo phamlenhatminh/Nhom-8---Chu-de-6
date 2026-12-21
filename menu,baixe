@@ -94,7 +94,6 @@ public:
             throw invalid_argument("Thoi diem phai tu " + moc.toString() + " tro di");
         }
     }
-
     void datMoc(const ThoiGian& t) {
         kiemTraMoc(t);
         moc = t;
