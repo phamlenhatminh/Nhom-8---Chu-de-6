@@ -12,7 +12,6 @@ using namespace std;
 class BangGia;
 
 // =====================================================
-// TV2 - TRAN BAO CHI
 // QUAN LY VE LUOT VA VE THANG
 // =====================================================
 
