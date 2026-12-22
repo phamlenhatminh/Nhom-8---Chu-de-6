@@ -1,4 +1,4 @@
-///-----
+..
 #include "NhapLieu.h"
 
 #include <iostream>
