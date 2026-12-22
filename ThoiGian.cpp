@@ -111,21 +111,17 @@ ThoiGian ThoiGian::congPhut(long long soPhut) const {
 
 long long ThoiGian::operator-(
     const ThoiGian& khac) const {
-
     return phut - khac.phut;
 }
 
 bool ThoiGian::operator<(
     const ThoiGian& khac) const {
-
     return phut < khac.phut;
 }
 
 string ThoiGian::toString() const {
     int y, m, d;
-
     lichTuNgay(ngay(), y, m, d);
-
     return to_string(y) + "-" + haiChuSo(m) + "-"
          + haiChuSo(d) + " " + haiChuSo(gio()) + ":"
          + haiChuSo((int)(phut % 60));
