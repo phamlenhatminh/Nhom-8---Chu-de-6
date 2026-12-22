@@ -1,177 +1,249 @@
 # QUẢN LÝ BÃI ĐỖ XE
 
-**Bài tập lớn học phần Lập trình hướng đối tượng (INF211)**  
-**Chủ đề 6: Quản lý bãi đỗ xe**
+**Bài tập lớn môn Lập trình hướng đối tượng (OOP)**
 
-## 1. Giới thiệu dự án
+## 1. Giới thiệu đề tài
 
-Dự án xây dựng chương trình quản lý bãi đỗ xe bằng ngôn ngữ C++17, mô phỏng các nghiệp vụ cơ bản của một bãi đỗ xe trong tòa nhà.
+Dự án xây dựng chương trình **Quản lý bãi đỗ xe** bằng ngôn ngữ C++, áp dụng các kiến thức lập trình hướng đối tượng để mô phỏng hoạt động quản lý phương tiện ra vào bãi xe.
 
-Chương trình quản lý ba loại phương tiện gồm xe máy, xe điện và ô tô; hỗ trợ tiếp nhận xe vào, xử lý xe ra, quản lý vé gửi xe, tính phí và thống kê hoạt động của bãi.
+Chương trình hỗ trợ quản lý các loại phương tiện gồm xe máy, xe điện và ô tô; kiểm soát số lượng chỗ đỗ; quản lý vé gửi xe theo lượt và vé tháng; tính phí gửi xe theo nhiều phương thức khác nhau; đồng thời thống kê doanh thu và tình hình sử dụng bãi đỗ.
 
-- **Đơn vị:** Viện Công nghệ thông tin – Trường Đại học Sư phạm Hà Nội 2.
-- **Học phần:** Lập trình hướng đối tượng (INF211).
-- **Lớp:** K51B-SPTin.
-- **Nhóm thực hiện:** Nhóm 8.
-- **Giảng viên hướng dẫn:** Trần Tuấn Vinh.
-- **Kho mã nguồn:** https://github.com/phamlenhatminh/Nhom-8---Chu-de-6
+Dự án được thực hiện theo hình thức làm việc nhóm, sử dụng GitHub để quản lý mã nguồn và phối hợp tích hợp các phần chương trình.
 
-## 2. Chức năng chính
+## 2. Mục tiêu đề tài
 
-Chương trình triển khai 6 nhóm chức năng:
+- Vận dụng kiến thức lập trình hướng đối tượng vào giải quyết một bài toán thực tế.
+- Xây dựng hệ thống quản lý phương tiện ra vào bãi đỗ xe.
+- Áp dụng tính kế thừa, đa hình, trừu tượng hóa và đóng gói trong thiết kế chương trình.
+- Tổ chức mã nguồn thành các lớp và module có chức năng rõ ràng.
+- Xây dựng chương trình có khả năng kiểm tra dữ liệu đầu vào, xử lý ngoại lệ và thống kê thông tin.
 
-1. **Quản lý xe vào:** Tiếp nhận xe theo hình thức vé lượt hoặc vé tháng, kiểm tra biển số, kiểm tra sức chứa và cấp mã vé.
-2. **Quản lý xe ra:** Tra cứu mã vé, đối chiếu biển số, tính phí và giải phóng các ô đỗ.
-3. **Quản lý vé tháng:** Đăng ký vé tháng có thời hạn 30 ngày, kiểm tra hiệu lực và xử lý phí quá hạn.
-4. **Quản lý sơ đồ chỗ đỗ:** Theo dõi trạng thái các ô đỗ và mức độ sử dụng của bãi.
-5. **Quản lý bảng giá:** Hỗ trợ thay đổi giữa ba chiến lược tính phí.
-6. **Thống kê:** Tính doanh thu theo ngày và tỷ lệ sử dụng bãi xe theo từng giờ.
+## 3. Chức năng chính
 
-## 3. Phạm vi và quy tắc nghiệp vụ
+### 3.1. Quản lý phương tiện
 
-- Sức chứa mặc định: **20 ô đỗ quy ước**.
-- Xe máy: chiếm 1 ô.
-- Xe điện: chiếm 1 ô.
-- Ô tô: chiếm 4 ô.
-- Thời gian nhập theo định dạng `YYYY-MM-DD HH:MM`.
-- Biển số được chuẩn hóa thành chữ in hoa và kiểm tra tính hợp lệ trước khi tiếp nhận.
-- Các giao dịch hợp lệ phải diễn ra theo thứ tự thời gian không giảm.
+- Hỗ trợ ba loại phương tiện: xe máy, xe điện và ô tô.
+- Quản lý thông tin phương tiện và số lượng chỗ đỗ tương ứng.
+- Sử dụng Factory để khởi tạo đối tượng phương tiện.
+- Hiển thị sơ đồ bãi đỗ và trạng thái các vị trí.
 
-### Các chiến lược tính phí
+### 3.2. Quản lý xe ra vào
 
-| Chiến lược | Mức phí |
+- Tiếp nhận phương tiện vào bãi.
+- Kiểm tra sức chứa và số chỗ đỗ còn trống.
+- Ghi nhận thời điểm phương tiện vào và ra.
+- Kiểm tra thông tin vé khi phương tiện rời bãi.
+- Cập nhật trạng thái chỗ đỗ sau mỗi giao dịch.
+
+### 3.3. Quản lý vé gửi xe
+
+Chương trình hỗ trợ hai hình thức gửi xe:
+
+- **Vé lượt:** Áp dụng cho khách gửi xe theo từng lượt, tính phí khi phương tiện ra khỏi bãi.
+- **Vé tháng:** Cho phép đăng ký sử dụng dịch vụ trong thời hạn 30 ngày. Khi vé còn hiệu lực, phương tiện được miễn phí trong thời gian đăng ký; nếu quá hạn, phần thời gian vượt quá được tính phí theo bảng giá hiện hành.
+
+### 3.4. Quản lý bảng giá
+
+Chương trình cung cấp ba phương thức tính phí:
+
+- **Theo giờ:** Tính phí dựa trên số giờ gửi xe.
+- **Theo lượt:** Tính mức phí cố định cho mỗi lượt gửi.
+- **Bậc thang:** Tính phí theo các mức thời gian khác nhau.
+
+Người quản lý có thể lựa chọn phương thức tính phí áp dụng cho các giao dịch.
+
+### 3.5. Thống kê và báo cáo
+
+- Thống kê số lượt phương tiện đã gửi.
+- Theo dõi doanh thu từ hoạt động gửi xe.
+- Thống kê tình hình sử dụng chỗ đỗ.
+- Hiển thị thông tin tổng quan về hoạt động của bãi xe.
+
+### 3.6. Kiểm tra dữ liệu và xử lý ngoại lệ
+
+- Kiểm tra dữ liệu nhập từ bàn phím.
+- Kiểm tra định dạng thời gian.
+- Kiểm tra các giá trị số hợp lệ.
+- Xử lý trường hợp dữ liệu nhập không đúng định dạng.
+- Xử lý tình huống kết thúc luồng nhập và các ngoại lệ phát sinh trong chương trình.
+
+## 4. Quy tắc nghiệp vụ
+
+| Nội dung | Quy định |
 |---|---|
-| Theo giờ | 5.000 đồng/giờ/ô |
-| Theo lượt | 10.000 đồng/lượt/ô |
-| Bậc thang | 8.000 đồng giờ đầu, 3.000 đồng mỗi giờ tiếp theo/ô |
+| Sức chứa mặc định | 20 ô quy ước |
+| Xe máy | Chiếm 1 ô |
+| Xe điện | Chiếm 1 ô |
+| Ô tô | Chiếm 4 ô |
+| Thời hạn vé tháng | 30 ngày |
+| Giá vé tháng | 150.000 VNĐ/ô/30 ngày |
+| Giá theo giờ | 5.000 VNĐ/giờ/ô |
+| Giá theo lượt | 10.000 VNĐ/lượt/ô |
+| Giá bậc thang | 8.000 VNĐ cho giờ đầu, 3.000 VNĐ cho mỗi giờ tiếp theo/ô |
 
-Số giờ tính phí được làm tròn lên và tối thiểu là 1 giờ.
+**Một số quy định bổ sung:**
 
-### Vé tháng
+- Thời gian được nhập theo định dạng `YYYY-MM-DD HH:MM`.
+- Các giao dịch phải được nhập theo thứ tự thời gian không giảm.
+- Thời gian gửi xe được làm tròn lên theo giờ và tối thiểu tính 1 giờ.
+- Phí gửi xe được tính theo số ô quy ước mà phương tiện chiếm dụng.
+- Đối với vé tháng hết hạn, phần thời gian vượt quá thời hạn đăng ký được tính phí theo bảng giá đang áp dụng.
 
-- Thời hạn sử dụng: 30 ngày kể từ thời điểm đăng ký.
-- Phí đăng ký: 150.000 đồng/ô/30 ngày.
-- Xe ra trong thời hạn vé: miễn phí.
-- Xe ra sau khi hết hạn: tính phí phần thời gian quá hạn theo bảng giá hiện hành.
+## 5. Công nghệ và công cụ sử dụng
 
-Bảng giá được áp dụng tại thời điểm xe ra khỏi bãi.
+- **Ngôn ngữ lập trình:** C++.
+- **Chuẩn ngôn ngữ:** C++17.
+- **Mô hình lập trình:** Lập trình hướng đối tượng (OOP).
+- **Trình biên dịch:** GCC/G++.
+- **Quản lý mã nguồn:** Git và GitHub.
+- **Công cụ hỗ trợ:** Visual Studio Code và các môi trường lập trình C++ tương thích.
 
-## 4. Kiến thức lập trình hướng đối tượng áp dụng
+## 6. Kiến trúc và cấu trúc dự án
 
-Dự án vận dụng các kiến thức và kỹ thuật sau:
+Dự án được thiết kế theo hướng đối tượng, phân chia thành các lớp và module theo chức năng. Các thành phần chính bao gồm quản lý phương tiện, quản lý vé, tính phí, quản lý bãi xe, kiểm tra dữ liệu và giao diện menu.
 
-- **Đóng gói (Encapsulation):** Bảo vệ dữ liệu bên trong lớp thông qua các phạm vi truy cập và phương thức phù hợp.
-- **Trừu tượng hóa (Abstraction):** Xây dựng các lớp cơ sở trừu tượng như `PhuongTien`, `Ve` và `BangGia`.
-- **Kế thừa (Inheritance):** Tổ chức các lớp phương tiện, vé và bảng giá theo quan hệ kế thừa.
-- **Đa hình (Polymorphism):** Sử dụng phương thức ảo để thực hiện hành vi tương ứng với kiểu đối tượng thực tế.
-- **Factory Pattern:** Sử dụng `PhuongTienFactory` để khởi tạo đối tượng phương tiện phù hợp.
-- **Strategy Pattern:** Tách biệt các thuật toán tính phí thông qua các lớp kế thừa `BangGia`.
-- **RAII và Smart Pointer:** Sử dụng `unique_ptr` để quản lý vòng đời đối tượng và hạn chế rò rỉ bộ nhớ.
+### 6.1. Cấu trúc thư mục
 
-## 5. Công nghệ và môi trường
+```text
+Nhom-8---Chu-de-6/
+│
+├── docs/                       # Tài liệu của dự án
+│
+├── .gitignore                  # Các tệp và thư mục không đưa lên Git
+├── PROJECT_REQUIREMENTS.md     # Mô tả yêu cầu đề tài
+├── README.md                   # Tài liệu giới thiệu dự án
+│
+├── PhuongTien.h                # Khai báo các lớp phương tiện
+├── PhuongTien.cpp              # Cài đặt lớp phương tiện, Factory, ChoDo
+│
+├── ThoiGian.h                  # Khai báo lớp thời gian
+├── ThoiGian.cpp                # Cài đặt xử lý thời gian
+│
+├── Ve.h                        # Khai báo các loại vé và đăng ký
+├── Ve.cpp                      # Cài đặt quản lý vé
+│
+├── banggia.h                   # Khai báo các lớp bảng giá
+├── banggia.cpp                 # Cài đặt các phương thức tính phí
+│
+├── baixe.h                     # Khai báo lớp quản lý bãi xe
+├── baixe.cpp                   # Cài đặt các chức năng quản lý bãi xe
+│
+├── nhaplieuantoan.h            # Khai báo các hàm nhập liệu an toàn
+├── nhaplieuantoan.cpp          # Cài đặt kiểm tra và xử lý dữ liệu nhập
+│
+├── menu.cpp                    # Các chức năng menu của chương trình
+├── main.cpp                    # Hàm main và điểm bắt đầu chương trình
+│
+└── baidoxe_ban_final.cpp       # Phiên bản mã nguồn tổng hợp
+```
 
-- Ngôn ngữ lập trình: C++.
-- Chuẩn ngôn ngữ: C++17.
-- Trình biên dịch: GCC hỗ trợ C++17.
-- Môi trường phát triển: Visual Studio Code.
-- Quản lý phiên bản: Git và GitHub.
-- Giao diện: Console.
-- Dữ liệu: Lưu trữ trong bộ nhớ RAM trong quá trình chạy chương trình.
+### 6.2. Các module chính
 
-Chương trình không sử dụng thư viện bên ngoài.
-
-## 6. Tổ chức mã nguồn
-
-Hiện tại, toàn bộ chương trình được tổ chức trong một tệp mã nguồn chính `baidoxebt.cpp`. Các phần được phân chia theo chức năng và đánh dấu bằng chú thích tương ứng với nhiệm vụ của từng thành viên.
-
-| Thành viên | Phần mã nguồn phụ trách |
+| Module | Chức năng |
 |---|---|
-| TV1 – Phạm Lê Nhật Minh | Cây lớp phương tiện, `PhuongTienFactory`, `ChoDo`, sơ đồ chỗ đỗ |
-| TV2 – Trần Bảo Chi | `ThoiGian`, `Ve`, `VeLuot`, `VeThang`, `DangKy`, đăng ký vé tháng |
-| TV3 – Nguyễn Ngọc Bảo Trang | `BangGia`, `TheoGio`, `TheoLuot`, `BacThang`, `GiaoDich`, `LuotDo`, doanh thu và thống kê |
-| TV4 – Đàm Thị Lan Anh | Lõi lớp `BaiXe`, xử lý xe vào, xe ra, cấp và giải phóng chỗ |
-| TV5 – Nguyễn Đàm Hương Giang | Nhập liệu an toàn, menu chính và hàm `main()` |
+| `PhuongTien` | Xây dựng hệ thống lớp phương tiện, Factory và quản lý chỗ đỗ |
+| `ThoiGian` | Xử lý và kiểm tra thông tin thời gian |
+| `Ve` | Quản lý vé lượt, vé tháng và đăng ký vé |
+| `banggia` | Xây dựng các phương thức tính phí gửi xe |
+| `baixe` | Quản lý hoạt động của bãi xe, phương tiện ra vào và thống kê |
+| `nhaplieuantoan` | Kiểm tra dữ liệu nhập và xử lý lỗi |
+| `menu` | Xây dựng các menu chức năng |
+| `main` | Khởi tạo chương trình và điều hướng các chức năng |
 
-Các thành viên phối hợp tích hợp, rà soát và kiểm thử mã nguồn để tạo thành chương trình hoàn chỉnh.
+### 6.3. Các nguyên lý lập trình hướng đối tượng được áp dụng
 
-## 7. Biên dịch và chạy chương trình
+**Tính đóng gói (Encapsulation)**
 
-Yêu cầu trình biên dịch hỗ trợ chuẩn C++17.
+Các thuộc tính và phương thức được tổ chức bên trong từng lớp, giúp quản lý dữ liệu và chức năng của đối tượng.
 
-**Trên Linux, macOS hoặc MSYS2 UCRT64:**
+**Tính kế thừa (Inheritance)**
+
+- Lớp `PhuongTien` là lớp cơ sở trừu tượng.
+- Các lớp `XeHaiBanh` và `XeOTo` kế thừa từ `PhuongTien`.
+- Lớp `XeMay` kế thừa từ `XeHaiBanh`.
+- Lớp `XeDien` kế thừa từ `XeMay`.
+
+**Tính đa hình (Polymorphism)**
+
+Sử dụng các phương thức ảo để xử lý các loại phương tiện và phương thức tính phí khác nhau thông qua lớp cơ sở.
+
+**Tính trừu tượng (Abstraction)**
+
+Sử dụng các lớp cơ sở trừu tượng như `PhuongTien` và `BangGia` để định nghĩa những đặc điểm và hành vi chung, đồng thời cho phép các lớp dẫn xuất triển khai chi tiết.
+
+**Các mẫu thiết kế (Design Patterns)**
+
+- **Factory Pattern:** Hỗ trợ khởi tạo các đối tượng phương tiện.
+- **Strategy Pattern:** Cho phép thay đổi phương thức tính phí thông qua các lớp `TheoGio`, `TheoLuot` và `BacThang`.
+
+## 7. Hướng dẫn biên dịch và chạy chương trình
+
+### 7.1. Yêu cầu
+
+- Máy tính đã cài đặt trình biên dịch G++ hỗ trợ C++17.
+- Có thể sử dụng Terminal, Command Prompt hoặc Terminal tích hợp trong Visual Studio Code.
+
+### 7.2. Biên dịch phiên bản mã nguồn tổng hợp
+
+Mở Terminal tại thư mục chứa dự án và thực hiện lệnh:
 
 ```bash
-g++ -std=c++17 -Wall -Wextra -o parking baidoxebt.cpp
-./parking
+g++ -std=c++17 -Wall baidoxe_ban_final.cpp -o parking
 ```
 
-**Trên Windows (PowerShell):**
+### 7.3. Chạy chương trình
 
-```powershell
-g++ -std=c++17 -Wall -Wextra -o parking.exe baidoxebt.cpp
-.\parking.exe
-```
+**Trên Windows:**
 
-**Trên Windows (Command Prompt):**
-
-```cmd
-g++ -std=c++17 -Wall -Wextra -o parking.exe baidoxebt.cpp
+```bash
 parking.exe
 ```
 
-Trong Visual Studio Code, có thể sử dụng tác vụ build đã cấu hình bằng tổ hợp phím `Ctrl + Shift + B` nếu môi trường MSYS2 và đường dẫn trình biên dịch đã được thiết lập phù hợp.
+**Trên Linux/macOS:**
 
-## 8. Kiểm thử
+```bash
+./parking
+```
 
-Nhóm xây dựng và thực hiện **37 ca kiểm thử (KT01–KT37)**, bao gồm:
+Sau khi chạy, chương trình hiển thị menu chính. Người dùng lựa chọn chức năng tương ứng để thực hiện các thao tác quản lý bãi đỗ xe.
 
-- Kiểm thử xe vào, xe ra và kiểm tra sức chứa.
-- Kiểm thử mã vé, biển số và các trường hợp dữ liệu không hợp lệ.
-- Kiểm thử ba chiến lược tính phí.
-- Kiểm thử đăng ký, sử dụng và hết hạn vé tháng.
-- Kiểm thử thống kê doanh thu và mức sử dụng bãi.
-- Kiểm thử nhập liệu, menu và xử lý EOF.
+*Lưu ý: Dự án có cả các tệp mã nguồn được phân chia theo module và tệp mã nguồn tổng hợp. Hướng dẫn trên áp dụng cho phiên bản tổng hợp `baidoxe_ban_final.cpp`.*
 
-Kết quả kiểm thử được tổng hợp trong báo cáo bài tập lớn.
+## 8. Phân công công việc các thành viên
 
-## 9. Quy trình làm việc nhóm trên GitHub
+Dự án được thực hiện bởi 5 thành viên. Mỗi thành viên phụ trách một nhóm chức năng, sau đó phối hợp tích hợp và hoàn thiện chương trình.
 
-Nhóm sử dụng Git và GitHub để quản lý phiên bản, theo dõi tiến độ và tích hợp mã nguồn.
-
-Quy trình làm việc:
-
-1. Mỗi thành viên phát triển phần được phân công trên branch riêng.
-2. Sau khi hoàn thành, thành viên commit và push mã nguồn lên branch tương ứng.
-3. Tạo Pull Request đề xuất hợp nhất vào branch `main`.
-4. Nhóm trưởng kiểm tra nội dung thay đổi, rà soát và xử lý xung đột nếu có.
-5. Sau khi được chấp thuận, Pull Request được merge vào branch `main`.
-6. Nhóm tiến hành tích hợp, biên dịch và kiểm thử chương trình hoàn chỉnh.
-
-Không push trực tiếp lên branch `main` khi chưa thông qua quy trình review của nhóm.
-
-## 10. Thành viên thực hiện
-
-| STT | Họ và tên | Vai trò |
+| STT | Thành viên | Nội dung phụ trách |
 |---|---|---|
-| 1 | Phạm Lê Nhật Minh | Nhóm trưởng – Phương tiện, Factory, Chỗ đỗ, quản lý GitHub và tích hợp |
-| 2 | Trần Bảo Chi | Quản lý thời gian, vé và đăng ký vé tháng |
-| 3 | Nguyễn Ngọc Bảo Trang | Quản lý bảng giá, giao dịch và thống kê |
-| 4 | Đàm Thị Lan Anh | Xây dựng lõi quản lý bãi xe và nghiệp vụ xe vào/ra |
-| 5 | Nguyễn Đàm Hương Giang | Nhập liệu an toàn, menu và chương trình chính |
+| 1 | **Phạm Lê Nhật Minh** | Xây dựng hệ thống lớp phương tiện, Factory, quản lý chỗ đỗ; xây dựng sơ đồ bãi xe, menu chính và hàm `main()`; quản lý GitHub, tích hợp mã nguồn và tổng hợp báo cáo. |
+| 2 | **Trần Bảo Chi** | Xây dựng lớp thời gian, hệ thống vé lượt, vé tháng, đăng ký vé và chức năng quản lý vé tháng. |
+| 3 | **Nguyễn Ngọc Bảo Trang** | Xây dựng hệ thống bảng giá, các phương thức tính phí, giao dịch, lượt đỗ; xây dựng chức năng quản lý giá và thống kê doanh thu. |
+| 4 | **Đàm Thị Lan Anh** | Xây dựng lớp `BaiXe`, xử lý hoạt động xe vào, xe ra, quản lý vé, kiểm tra sức chứa và phân bổ, giải phóng chỗ đỗ. |
+| 5 | **Nguyễn Đàm Hương Giang** | Xây dựng các hàm nhập liệu an toàn, kiểm tra tính hợp lệ của dữ liệu, xử lý lỗi nhập và ngoại lệ liên quan đến luồng nhập. |
 
-## 11. Tài liệu dự án
+## 9. Quản lý mã nguồn và phối hợp nhóm
 
-Báo cáo bài tập lớn trình bày chi tiết các nội dung:
+Nhóm sử dụng Git và GitHub để quản lý quá trình phát triển chương trình.
 
-- Phân tích và thiết kế hệ thống.
-- Sơ đồ lớp UML và cây kế thừa.
-- Cài đặt các mẫu thiết kế Factory và Strategy.
-- Cài đặt chương trình và quản lý bộ nhớ.
-- Kế hoạch, dữ liệu và kết quả kiểm thử.
-- Quy trình làm việc nhóm và nhật ký sử dụng AI.
+Các hoạt động chính:
+
+- Phân chia chức năng cho từng thành viên.
+- Phát triển và hoàn thiện các module theo nhiệm vụ được giao.
+- Sử dụng Git để theo dõi lịch sử thay đổi mã nguồn.
+- Tích hợp các phần chương trình thành hệ thống thống nhất.
+- Kiểm tra và chỉnh sửa các lỗi phát sinh trong quá trình tích hợp.
+- Hoàn thiện mã nguồn và tài liệu báo cáo của dự án.
+
+**Kho lưu trữ mã nguồn:**  
+[GitHub – Nhóm 8: Quản lý bãi đỗ xe](https://github.com/phamlenhatminh/Nhom-8---Chu-de-6)
+
+## 10. Kết luận
+
+Thông qua đề tài Quản lý bãi đỗ xe, nhóm đã vận dụng các kiến thức lập trình hướng đối tượng để xây dựng một chương trình quản lý có cấu trúc rõ ràng, đáp ứng các yêu cầu cơ bản của bài toán.
+
+Quá trình thực hiện giúp các thành viên củng cố kiến thức về xây dựng lớp và đối tượng, kế thừa, đa hình, trừu tượng hóa, đóng gói và áp dụng một số mẫu thiết kế trong C++. Bên cạnh đó, các thành viên còn có cơ hội rèn luyện kỹ năng phân tích bài toán, tổ chức mã nguồn, làm việc nhóm và sử dụng GitHub trong phát triển phần mềm.
 
 ---
 
-**Nhóm 8 – Chủ đề 6: Quản lý bãi đỗ xe**  
-**Học phần Lập trình hướng đối tượng (INF211)**  
-**Trường Đại học Sư phạm Hà Nội 2 – Tháng 12 năm 2026**
+**NHÓM 8 – CHỦ ĐỀ 6: QUẢN LÝ BÃI ĐỖ XE**  
+*Bài tập lớn môn Lập trình hướng đối tượng*
