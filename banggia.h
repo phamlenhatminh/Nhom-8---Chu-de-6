@@ -9,8 +9,6 @@
 #include <stdexcept>
 #include <cctype>
 using namespace std;
-
-
 ====================================================
 
 #ifndef BANGGIA_H
