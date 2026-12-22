@@ -39,7 +39,6 @@ void Ve::raBai() {
 }
 
 // VE LUOT
-
 VeLuot::VeLuot(
     const string& ma,
     unique_ptr<PhuongTien> xe
@@ -65,7 +64,6 @@ bool VeLuot::conHieuLuc(const ThoiGian&) const {
 }
 
 // VE THANG
-
 VeThang::VeThang(
     const string& ma,
     unique_ptr<PhuongTien> xe,
