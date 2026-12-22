@@ -25,27 +25,21 @@ int ThoiGian::soNgayThang(int nam, int thang) {
 
 long long ThoiGian::ngayTuLich(
     int y, int m, int d) {
-
     if (m <= 2) {
         y--;
     }
-
     long long era = (y >= 0 ? y : y - 399) / 400;
     long long yoe = y - era * 400;
-
     long long doy =
         (153 * (m > 2 ? m - 3 : m + 9) + 2) / 5
         + d - 1;
-
     long long doe =
         yoe * 365 + yoe / 4 - yoe / 100 + doy;
-
     return era * 146097 + doe - 719468;
 }
 
 void ThoiGian::lichTuNgay(
     long long z, int& y, int& m, int& d) {
-
     z += 719468;
 
     long long era =
