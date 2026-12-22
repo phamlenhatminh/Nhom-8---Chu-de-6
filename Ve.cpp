@@ -51,7 +51,6 @@ long long VeLuot::tinhPhi(
 ) const {
 
     int soGio = gio(ra - vao);
-
     return gia.tinhPhi(soGio) * xe->kichThuocChiem();
 }
 
@@ -80,13 +79,10 @@ long long VeThang::tinhPhi(
     const ThoiGian& ra,
     const BangGia& gia
 ) const {
-
     if (!(han < ra)) {
         return 0;
     }
-
     int gioQuaHan = gio(ra - han);
-
     return gia.tinhPhi(gioQuaHan) * xe->kichThuocChiem();
 }
 
@@ -99,11 +95,9 @@ bool VeThang::conHieuLuc(const ThoiGian& t) const {
 }
 
 // LAM TRON SO GIO
-
 int gio(long long soPhut) {
     if (soPhut <= 0) {
         return 1;
     }
-
     return (int)((soPhut + 59) / 60);
 }
