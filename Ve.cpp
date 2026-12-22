@@ -4,14 +4,12 @@
 #include <utility>
 
 // =====================================================
-// TV2 - TRAN BAO CHI
 // CAI DAT VE LUOT VA VE THANG
 // =====================================================
 
 Ve::Ve(const string& ma, unique_ptr<PhuongTien> xe)
     : ma(ma), xe(move(xe)), dangTrongBai(false) {
 }
-
 Ve::~Ve() {
 }
 
