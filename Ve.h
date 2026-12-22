@@ -12,7 +12,6 @@ using namespace std;
 class BangGia;
 
 // =====================================================
-// TV2 - TRAN BAO CHI
 // QUAN LY VE LUOT VA VE THANG
 // =====================================================
 
@@ -52,14 +51,11 @@ public:
 class VeLuot : public Ve {
 public:
     VeLuot(const string& ma, unique_ptr<PhuongTien> xe);
-
     long long tinhPhi(
         const ThoiGian& ra,
         const BangGia& gia
     ) const override;
-
     bool dungMotLan() const override;
-
     bool conHieuLuc(
         const ThoiGian& t
     ) const override;
@@ -77,7 +73,6 @@ public:
     );
 
     ThoiGian getHan() const;
-
     long long tinhPhi(
         const ThoiGian& ra,
         const BangGia& gia
