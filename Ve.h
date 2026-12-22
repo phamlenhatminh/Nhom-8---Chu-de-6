@@ -77,9 +77,7 @@ public:
         const ThoiGian& ra,
         const BangGia& gia
     ) const override;
-
     bool dungMotLan() const override;
-
     bool conHieuLuc(
         const ThoiGian& t
     ) const override;
@@ -90,7 +88,6 @@ struct DangKy {
     long long phi;
     ThoiGian han;
 };
-
 int gio(long long soPhut);
 
 #endif
