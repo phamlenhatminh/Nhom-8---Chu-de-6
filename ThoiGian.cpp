@@ -67,15 +67,12 @@ ThoiGian ThoiGian::parse(const string& s) {
     if (s.size() != 16 || s[4] != '-'
         || s[7] != '-' || s[10] != ' '
         || s[13] != ':') {
-
         throw invalid_argument("Sai dinh dang thoi gian");
     }
-
     for (int i = 0; i < 16; i++) {
         if (i == 4 || i == 7 || i == 10 || i == 13) {
             continue;
         }
-
         if (!isdigit((unsigned char)s[i])) {
             throw invalid_argument("Thoi gian chi gom chu so");
         }
@@ -86,19 +83,15 @@ ThoiGian ThoiGian::parse(const string& s) {
     int ng = stoi(s.substr(8, 2));
     int g = stoi(s.substr(11, 2));
     int p = stoi(s.substr(14, 2));
-
     if (nam < 2000 || nam > 2100 || th < 1 || th > 12) {
         throw invalid_argument("Nam hoac thang khong hop le");
     }
-
     if (ng < 1 || ng > soNgayThang(nam, th)) {
         throw invalid_argument("Ngay khong hop le");
     }
-
     if (g > 23 || p > 59) {
         throw invalid_argument("Gio hoac phut khong hop le");
     }
-
     return ThoiGian(
         ngayTuLich(nam, th, ng) * MOT_NGAY + g * 60 + p
     );
