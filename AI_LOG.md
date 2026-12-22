@@ -127,7 +127,7 @@ Mọi thay đổi do công cụ đề xuất hoặc thực hiện đều cần �
 
 ### 3.8. Hỗ trợ kiểm thử và rà soát lỗi
 
-- **Mục đích:** Tham khảo tình huống kiểm thử, phân tích thông báo lỗi và tìm nguyên nhân khi chương trình hoạt động không đúng dự kiến.
+- **Mục đích:** Tham khảo tình huống kiểm thử, phân tích thông báo lỗi và tìm các nguyên nhân khi chương trình hoạt động không đúng dự kiến.
 - **Câu hỏi minh họa:** “Hãy đề xuất các trường hợp kiểm thử cho chức năng xe vào, xe ra và kiểm tra sức chứa bãi xe.”
 - **Nội dung tham khảo:** Phân loại trường hợp kiểm thử theo dữ liệu hợp lệ, dữ liệu không hợp lệ và điều kiện biên.
 - **Cách nhóm xử lý:** Nhóm tự xác định dữ liệu kiểm thử, kết quả mong đợi và thực hiện chạy chương trình để đối chiếu.
