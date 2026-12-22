@@ -4,12 +4,14 @@
 #include <utility>
 
 // =====================================================
+// TV2 - TRAN BAO CHI
 // CAI DAT VE LUOT VA VE THANG
 // =====================================================
 
 Ve::Ve(const string& ma, unique_ptr<PhuongTien> xe)
     : ma(ma), xe(move(xe)), dangTrongBai(false) {
 }
+
 Ve::~Ve() {
 }
 
@@ -39,6 +41,7 @@ void Ve::raBai() {
 }
 
 // VE LUOT
+
 VeLuot::VeLuot(
     const string& ma,
     unique_ptr<PhuongTien> xe
@@ -51,6 +54,7 @@ long long VeLuot::tinhPhi(
 ) const {
 
     int soGio = gio(ra - vao);
+
     return gia.tinhPhi(soGio) * xe->kichThuocChiem();
 }
 
@@ -63,6 +67,7 @@ bool VeLuot::conHieuLuc(const ThoiGian&) const {
 }
 
 // VE THANG
+
 VeThang::VeThang(
     const string& ma,
     unique_ptr<PhuongTien> xe,
@@ -79,10 +84,13 @@ long long VeThang::tinhPhi(
     const ThoiGian& ra,
     const BangGia& gia
 ) const {
+
     if (!(han < ra)) {
         return 0;
     }
+
     int gioQuaHan = gio(ra - han);
+
     return gia.tinhPhi(gioQuaHan) * xe->kichThuocChiem();
 }
 
@@ -95,9 +103,11 @@ bool VeThang::conHieuLuc(const ThoiGian& t) const {
 }
 
 // LAM TRON SO GIO
+
 int gio(long long soPhut) {
     if (soPhut <= 0) {
         return 1;
     }
+
     return (int)((soPhut + 59) / 60);
 }
