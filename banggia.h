@@ -13,8 +13,6 @@ using namespace std;
 
 ====================================================
 
-
-
 #ifndef BANGGIA_H
 #define BANGGIA_H
 
@@ -23,43 +21,45 @@ using namespace std;
 
 using namespace std;
 
-// Lop co so truu tuong
+// Bang gia (TV3) duoc Ve dung de tinh phi
 class BangGia {
 public:
-    virtual ~BangGia();
+    virtual ~BangGia() {
+    }
 
+    // Phi cho MOT o voi soGio gio da lam tron
     virtual long long tinhPhi(int soGio) const = 0;
     virtual string layTen() const = 0;
 };
 
-// Tinh phi theo gio
 class TheoGio : public BangGia {
 public:
     long long tinhPhi(int soGio) const override;
+
     string layTen() const override;
 };
 
-// Tinh phi theo luot
 class TheoLuot : public BangGia {
 public:
-    long long tinhPhi(int soGio) const override;
+    long long tinhPhi(int) const override;
+
     string layTen() const override;
 };
 
-// Tinh phi theo bac thang
 class BacThang : public BangGia {
 public:
+    // Gio dau 8000, moi gio tiep theo 3000
     long long tinhPhi(int soGio) const override;
+
     string layTen() const override;
 };
 
-// Luu thong tin giao dich
 struct GiaoDich {
     ThoiGian luc;
     long long tien;
 };
 
-// Luu thong tin moi luot do xe
+// Moi lan xe do, giu lai de thong ke sau khi xe da ra
 struct LuotDo {
     ThoiGian vao;
     ThoiGian ra;
@@ -67,5 +67,3 @@ struct LuotDo {
 };
 
 #endif
-
-
